@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Questionnaire Santé Chiropratique</title>
+<style>
+body { font-family: Arial, sans-serif; background: #f5f5f5; padding: 20px; }
+h1 { text-align: center; color: #2c3e50; }
+h2 { color: #34495e; margin-top: 30px; }
+.section { background: #fff; padding: 15px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);}
+label { display: block; margin-top: 10px; }
+select, input[type=number] { width: 100%; padding: 5px; margin-top: 5px; }
+button { margin-top: 20px; padding: 10px 20px; font-size: 16px; cursor: pointer; border: none; background: #2980b9; color: white; border-radius: 5px; }
+button:hover { background: #3498db; }
+.result { margin-top: 20px; padding: 15px; border-radius: 8px; font-weight: bold; }
+.vert { background-color: #2ecc71; color: white; }
+.orange { background-color: #f39c12; color: white; }
+.rouge { background-color: #e74c3c; color: white; }
+canvas { margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<h1>Questionnaire Santé Globale</h1>
+
+<div class="section">
+<h2>Informations personnelles</h2>
+<label>Âge :</label>
+<input type="number" id="age" min="0" max="120">
+<label>Nombre d'opérations importantes :</label>
+<input type="number" id="operations" min="0">
+<label>Nombre de fractures importantes :</label>
+<input type="number" id="fractures" min="0">
+</div>
+
+<form id="questionnaire">
+
+<!-- Santé générale -->
+<div class="section">
+<h2>Santé générale</h2>
+<label>Fatigue ou manque d'énergie :</label>
+<select name="general1"><option value="0">A. Rare / Jamais</option><option value="1">B. Occasionnel / 1-3 fois/mois</option><option value="2">C. Fréquent / 1+ fois/semaine</option></select>
+<label>Problèmes digestifs (gaz, ballonnements, constipation) :</label>
+<select name="general2"><option value="0">A. Rare / Jamais</option><option value="1">B. Occasionnel / 1-3 fois/mois</option><option value="2">C. Fréquent / 1+ fois/semaine</option></select>
+<label>Sommeil agité, réveils nocturnes, cauchemars :</label>
+<select name="general3"><option value="0">A. Rare / Jamais</option><option value="1">B. Occasionnel / 1-3 fois/mois</option><option value="2">C. Fréquent / 1+ fois/semaine</option></select>
+</div>
+
+<!-- Musculosquelettique -->
+<div class="section">
+<h2>Musculosquelettique</h2>
+<label>Douleurs dos/cou/articulations :</label>
+<select name="musculo1"><option value="0">A. Rare / Jamais</option><option value="1">B. Occasionnel / 1-3 fois/mois</option><option value="2">C. Fréquent / 1+ fois/semaine</option></select>
+<label>Raideurs ou limitations de mouvement :</label>
+<select name="musculo2"><option value="0">A. Rare / Jamais</option><option value="1">B. Occasionnel / 1-3 fois/mois</option><option value="2">C. Fréquent / 1+ fois/semaine</option></select>
+<label>Spasmes ou tensions musculaires :</label>
+<select name="musculo3"><option value="0">A. Rare / Jamais</option><option value="1">B. Occasionnel / 1-3 fois/mois</option><option value="2">C. Fréquent / 1+ fois/semaine</option></select>
+</div>
+
+<!-- Système nerveux -->
+<div class="section">
+<h2>Système nerveux et stress</h2>
+<label>Engourdissements ou picotements :</label>
+<select name="nerveux1"><option value="0">A. Rare / Jamais</option><option value="1">B. Occasionnel / 1-3 fois/mois</option><option value="2">C. Fréquent / 1+ fois/semaine</option></select>
+<label>Difficultés de concentration ou mémoire :</label>
+<select name="nerveux2"><option value="0">A. Rare / Jamais</option><option value="1">B. Occasionnel / 1-3 fois/mois</option><option value="2">C. Fréquent / 1+ fois/semaine</option></select>
+<label>Irritabilité, anxiété :</label>
+<select name="nerveux3"><option value="0">A. Rare / Jamais</option><option value="1">B. Occasionnel / 1-3 fois/mois</option><option value="2">C. Fréquent / 1+ fois/semaine</option></select>
+<label>Sensibilité accrue au bruit/lumière :</label>
+<select name="nerveux4"><option value="0">A. Rare / Jamais</option><option value="1">B. Occasionnel / 1-3 fois/mois</option><option value="2">C. Fréquent / 1+ fois/semaine</option></select>
+</div>
+
+<!-- Santé émotionnelle -->
+<div class="section">
+<h2>Santé émotionnelle</h2>
+<label>Stress quotidien :</label>
+<select name="emotion1"><option value="0">A. Rare / Jamais</option><option value="1">B. Occasionnel / 1-3 fois/mois</option><option value="2">C. Fréquent / 1+ fois/semaine</option></select>
+<label>Sautes d'humeur :</label>
+<select name="emotion2"><option value="0">A. Rare / Jamais</option><option value="1">B. Occasionnel / 1-3 fois/mois</option><option value="2">C. Fréquent / 1+ fois/semaine</option></select>
+<label>Épuisement émotionnel :</label>
+<select name="emotion3"><option value="0">A. Rare / Jamais</option><option value="1">B. Occasionnel / 1-3 fois/mois</option><option value="2">C. Fréquent / 1+ fois/semaine</option></select>
+</div>
+
+<button type="button" onclick="calculerScore()">Voir mon résultat</button>
+</form>
+
+<div id="result" class="result"></div>
+<canvas id="chart" width="400" height="400"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+function calculerScore() {
+    const age = parseInt(document.getElementById('age').value) || 0;
+    const operations = parseInt(document.getElementById('operations').value) || 0;
+    const fractures = parseInt(document.getElementById('fractures').value) || 0;
+
+    const form = document.getElementById('questionnaire');
+
+    // Initialiser scores par domaine
+    let score = { general:0, musculo:0, nerveux:0, emotion:0 };
+
+    // Santé générale
+    score.general += parseInt(form.general1.value);
+    score.general += parseInt(form.general2.value);
+    score.general += parseInt(form.general3.value);
+
+    // Musculosquelettique
+    score.musculo += parseInt(form.musculo1.value);
+    score.musculo += parseInt(form.musculo2.value);
+    score.musculo += parseInt(form.musculo3.value);
+
+    // Système nerveux
+    score.nerveux += parseInt(form.nerveux1.value);
+    score.nerveux += parseInt(form.nerveux2.value);
+    score.nerveux += parseInt(form.nerveux3.value);
+    score.nerveux += parseInt(form.nerveux4.value);
+
+    // Santé émotionnelle
+    score.emotion += parseInt(form.emotion1.value);
+    score.emotion += parseInt(form.emotion2.value);
+    score.emotion += parseInt(form.emotion3.value);
+
+    // Pondération âge
+    if (age >= 40 && age < 60) { score.general += 1; }
+    if (age >= 60) { score.general += 2; }
+
+    // Pondération opérations et fractures
+    score.general += operations;
+    score.musculo += fractures;
+
+    // Calcul score total
+    const total = score.general + score.musculo + score.nerveux + score.emotion;
+
+    // Affichage couleur globale
+    let resultDiv = document.getElementById('result');
+    if (total <= 10) { resultDiv.textContent = "État global : VERT (bon état général)"; resultDiv.className="result vert"; }
+    else if (total <= 20) { resultDiv.textContent = "État global : ORANGE (à surveiller)"; resultDiv.className="result orange"; }
+    else { resultDiv.textContent = "État global : ROUGE (signes d'alerte)"; resultDiv.className="result rouge"; }
+
+    // Graphique radar
+    const ctx = document.getElementById('chart').getContext('2d');
+    if (window.myRadar) window.myRadar.destroy();
+    window.myRadar = new Chart(ctx, {
+        type: 'radar',
+        data: {
+            labels: ['Santé générale','Musculosquelettique','Système nerveux','Santé émotionnelle'],
+            datasets: [{
+                label: 'Score par domaine',
+                data: [score.general, score.musculo, score.nerveux, score.emotion],
+                backgroundColor: 'rgba(52, 152, 219, 0.2)',
+                borderColor: 'rgba(41, 128, 185, 1)',
+                pointBackgroundColor: 'rgba(41, 128, 185, 1)'
+            }]
+        },
+        options: { scales: { r: { beginAtZero:true } } }
+    });
+}
+</script>
+
+</body>
+</html>
